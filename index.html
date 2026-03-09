@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fabi e Ana Beatriz personalizados</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/WNkBZsqg/Screenshot-20260308-234255-Instagram.jpg">
+
+    <style>
+        :root {
+            --primary: #000000;
+            --success: #2e7d32;
+            --bg: #f8f9fa;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container { max-width: 1000px; margin: auto; }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        header h1 { margin: 0; font-size: 1.2rem; }
+
+        .header-logo {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px white solid;
+        }
+
+        .tabs { display: flex; gap: 5px; margin-bottom: 20px; flex-wrap: wrap; }
+
+        .tab-btn {
+            flex: 1; padding: 12px 5px; border: none;
+            background: #dfe6e9; cursor: pointer;
+            font-weight: bold; border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .tab-btn.active { background: var(--primary); color: white; }
+
+        .card {
+            background: white; padding: 20px;
+            border-radius: 12px; box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+        }
+
+        .form-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 15px; }
+        .full-width { grid-column: span 2; }
+
+        input, textarea {
+            width: 100%; padding: 12px;
+            border: 1px solid #dfe6e9; border-radius: 8px;
+            box-sizing: border-box; font-size: 15px;
+        }
+
+        button.btn-main {
+            background-color: var(--primary); color: white;
+            border: none; padding: 15px; border-radius: 8px;
+            cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px;
+        }
+
+        .backup-bar {
+            display: flex; gap: 10px; margin-bottom: 10px; justify-content: center;
+        }
+
+        .btn-backup {
+            background: #636e72; color: white; border: none;
+            padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px;
+        }
+
+        .stat-box {
+            background: white; padding: 15px; border-radius: 8px;
+            text-align: center; border-bottom: 4px solid var(--success);
+            margin-bottom: 20px;
+        }
+
+        .pedido-card {
+            background: white; margin-bottom: 15px; padding: 20px;
+            border-radius: 10px; border-left: 6px solid #dfe6e9;
+            display: flex; flex-direction: column;
+            box-shadow: var(--card-shadow);
+        }
+
+        .pedido-card.status-entregue { border-left-color: var(--success); }
+        .pedido-card.status-pendente { border-left-color: #f1c40f; }
+
+        .info h3 { margin: 0 0 5px 0; color: var(--primary); }
+        .info p { margin: 3px 0; font-size: 14px; color: #636e72; }
+        .valor-tag { font-weight: bold; color: var(--success); font-size: 1.1em; display: block; margin-top: 5px; }
+
+        .foto-container { position: relative; margin-top: 10px; }
+        .foto-produto { width: 100%; max-height: 250px; object-fit: cover; border-radius: 8px; border: 1px solid #ddd; }
+        
+        .btn-add-foto { 
+            background: #f1f2f6; border: 1px dashed #000; padding: 15px; 
+            text-align: center; cursor: pointer; border-radius: 8px; font-size: 13px;
+            margin-top: 10px; font-weight: bold;
+        }
+
+        .grid-galeria {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        .item-galeria { background: white; padding: 5px; border-radius: 8px; box-shadow: var(--card-shadow); text-align: center; }
+        .item-galeria img { width: 100%; height: 120px; object-fit: cover; border-radius: 5px; }
+        .item-galeria small { font-size: 10px; color: #666; display: block; margin-top: 5px; }
+
+        .acoes { display: flex; gap: 10px; margin-top: 15px; justify-content: flex-end; }
+        .btn-status { background: var(--success); color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+        .btn-del { background: #e74c3c; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <img src="https://i.ibb.co/WNkBZsqg/Screenshot-20260308-234255-Instagram.jpg" alt="Logo" class="header-logo">
+        <h1>Fabi e Ana Beatriz personalizados</h1>
+    </header>
+
+    <div class="backup-bar">
+        <button class="btn-backup" onclick="exportarBackup()">📥 Backup</button>
+        <button class="btn-backup" onclick="document.getElementById('inputBackup').click()">📤 Restaurar</button>
+        <input type="file" id="inputBackup" class="hidden" onchange="importarBackup(this)">
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="mudarAba('cadastro', this)">Novos / Pendentes</button>
+        <button class="tab-btn" onclick="mudarAba('entregues', this)">Histórico</button>
+        <button class="tab-btn" onclick="mudarAba('galeria', this)">🖼️ Galeria</button>
+    </div>
+
+    <div id="aba-cadastro">
+        <div class="card">
+            <h3>Novo Registro</h3>
+            <div class="form-grid">
+                <input type="text" id="cliente" placeholder="Nome do Cliente">
+                <input type="number" id="valor" placeholder="Valor R$" step="0.01">
+                <input type="date" id="data_pedido">
+                <input type="text" id="endereco" placeholder="Endereço Completo">
+                <textarea id="itens" class="full-width" rows="2" placeholder="Descrição do Pedido..."></textarea>
+                <button class="btn-main" onclick="adicionarPedido()">CADASTRAR PEDIDO</button>
+            </div>
+        </div>
+        <div id="listaPendentes"></div>
+    </div>
+
+    <div id="aba-entregues" class="hidden">
+        <div class="stat-box">
+            <small>Total Faturado</small>
+            <div id="total-entregues" style="font-weight: bold; font-size: 1.5em; color: var(--success);">R$ 0,00</div>
+        </div>
+        <div id="listaEntregues"></div>
+    </div>
+
+    <div id="aba-galeria" class="hidden">
+        <div class="grid-galeria" id="containerGaleria"></div>
+    </div>
+</div>
+
+<script>
+    // Registro do Service Worker para PWA
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js')
+                .then(reg => console.log('PWA ativo!'))
+                .catch(err => console.log('Erro PWA:', err));
+        });
+    }
+
+    let pedidos = JSON.parse(localStorage.getItem('papelaria_v5')) || [];
+    document.getElementById('data_pedido').valueAsDate = new Date();
+
+    function mudarAba(aba, btn) {
+        document.getElementById('aba-cadastro').classList.toggle('hidden', aba !== 'cadastro');
+        document.getElementById('aba-entregues').classList.toggle('hidden', aba !== 'entregues');
+        document.getElementById('aba-galeria').classList.toggle('hidden', aba !== 'galeria');
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderizar();
+    }
+
+    function adicionarPedido() {
+        const cliente = document.getElementById('cliente').value;
+        const valor = document.getElementById('valor').value;
+        const dataP = document.getElementById('data_pedido').value;
+        const endereco = document.getElementById('endereco').value;
+        const itens = document.getElementById('itens').value;
+
+        if (!cliente || !valor || !dataP || !endereco || !itens) {
+            alert("Erro: Preencha todos os campos.");
+            return;
+        }
+
+        const novo = {
+            id: Date.now(),
+            cliente,
+            valor: parseFloat(valor),
+            dataPedido: dataP,
+            dataEntrega: null,
+            endereco,
+            itens,
+            status: 'pendente',
+            foto: null
+        };
+        pedidos.unshift(novo);
+        salvar();
+        limpar();
+    }
+
+    function adicionarFotoExistente(id, input) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                pedidos = pedidos.map(p => {
+                    if(p.id === id) p.foto = e.target.result;
+                    return p;
+                });
+                salvar();
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function alternarStatus(id) {
+        pedidos = pedidos.map(p => {
+            if(p.id === id) {
+                p.status = 'entregue';
+                p.dataEntrega = new Date().toISOString().split('T')[0];
+            }
+            return p;
+        });
+        salvar();
+    }
+
+    function excluir(id) {
+        if(confirm("Excluir registro?")) {
+            pedidos = pedidos.filter(p => p.id !== id);
+            salvar();
+        }
+    }
+
+    function salvar() {
+        localStorage.setItem('papelaria_v5', JSON.stringify(pedidos));
+        renderizar();
+    }
+
+    function exportarBackup() {
+        const data = JSON.stringify(pedidos);
+        const blob = new Blob([data], {type: 'application/json'});
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `backup_fabi_ana_${new Date().toLocaleDateString()}.json`;
+        a.click();
+    }
+
+    function importarBackup(input) {
+        const reader = new FileReader();
+        reader.onload = function() {
+            try {
+                const dados = JSON.parse(reader.result);
+                if(Array.isArray(dados)) {
+                    pedidos = dados;
+                    salvar();
+                    alert("Backup restaurado!");
+                }
+            } catch(e) { alert("Erro no arquivo."); }
+        };
+        reader.readAsText(input.files[0]);
+    }
+
+    function limpar() {
+        document.getElementById('cliente').value = '';
+        document.getElementById('valor').value = '';
+        document.getElementById('endereco').value = '';
+        document.getElementById('itens').value = '';
+        document.getElementById('data_pedido').valueAsDate = new Date();
+    }
+
+    function renderizar() {
+        const listaPendentes = document.getElementById('listaPendentes');
+        const listaEntregues = document.getElementById('listaEntregues');
+        const containerGaleria = document.getElementById('containerGaleria');
+        const totalEntreguesEl = document.getElementById('total-entregues');
+        
+        listaPendentes.innerHTML = '';
+        listaEntregues.innerHTML = '';
+        containerGaleria.innerHTML = '';
+        let somaEntregues = 0;
+
+        pedidos.forEach(p => {
+            const dataP = p.dataPedido.split('-').reverse().join('/');
+            const dataE = p.dataEntrega ? p.dataEntrega.split('-').reverse().join('/') : '-';
+            
+            let fotoHtml = '';
+            if (p.status === 'entregue') {
+                fotoHtml = p.foto 
+                    ? `<div class="foto-container">
+                        <img src="${p.foto}" class="foto-produto" onclick="document.getElementById('input-f-${p.id}').click()">
+                        <input type="file" id="input-f-${p.id}" class="hidden" accept="image/*" capture="environment" onchange="adicionarFotoExistente(${p.id}, this)">
+                       </div>`
+                    : `<div class="btn-add-foto" onclick="document.getElementById('input-f-${p.id}').click()">
+                        📸 Adicionar Foto do Produto Finalizado
+                        <input type="file" id="input-f-${p.id}" class="hidden" accept="image/*" capture="environment" onchange="adicionarFotoExistente(${p.id}, this)">
+                       </div>`;
+            }
+
+            const card = document.createElement('div');
+            card.className = `pedido-card status-${p.status}`;
+            
+            const btnAcao = p.status === 'pendente' 
+                ? `<button class="btn-status" onclick="alternarStatus(${p.id})">✔️ Entregar</button>` 
+                : '';
+
+            card.innerHTML = `
+                <div class="info">
+                    <h3>${p.cliente}</h3>
+                    <p><strong>Pedido:</strong> ${dataP} | <strong>Entrega:</strong> ${dataE}</p>
+                    <p><strong>Itens:</strong> ${p.itens}</p>
+                    <p><strong>📍:</strong> ${p.endereco}</p>
+                    <span class="valor-tag">R$ ${p.valor.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</span>
+                </div>
+                ${fotoHtml}
+                <div class="acoes">
+                    ${btnAcao}
+                    <button class="btn-del" onclick="excluir(${p.id})">🗑️</button>
+                </div>
+            `;
+
+            if (p.status === 'pendente') listaPendentes.appendChild(card);
+            else {
+                somaEntregues += p.valor;
+                listaEntregues.appendChild(card);
+            }
+
+            if(p.foto) {
+                const itemG = document.createElement('div');
+                itemG.className = 'item-galeria';
+                itemG.innerHTML = `<img src="${p.foto}"><small>${p.cliente}<br>${dataE}</small>`;
+                containerGaleria.appendChild(itemG);
+            }
+        });
+        totalEntreguesEl.innerText = `R$ ${somaEntregues.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+    }
+
+    renderizar();
+</script>
+</body>
+</html>
